@@ -8,9 +8,14 @@ project "IVSDKPlugin"
    targetextension ".asi"
    implibname "ZHookPlugin"
 
-   files { "**.h", "**.hpp", "**.cpp" }
+   files {
+      "**.h",
+      "**.hpp",
+      "**.cpp",
+      "../../dependencies/Hooking.Patterns/Hooking.Patterns.cpp",
+   }
 
-   includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include" }
+   includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include", "../../dependencies/Hooking.Patterns" }
    libdirs { "$(NETFXKitsDir)Lib\\um\\x86", "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Lib\\x86" }
 
    cppdialect "C++17"

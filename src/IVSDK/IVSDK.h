@@ -35,7 +35,7 @@ namespace plugin
 }
 
 #include "..\INI.h"
-#include "..\Hooking.Patterns.h"
+#include "..\..\dependencies\Hooking.Patterns\Hooking.Patterns.h"
 
 #include "NewAddressSet.h"
 
