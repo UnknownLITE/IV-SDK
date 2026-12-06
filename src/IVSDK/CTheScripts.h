@@ -1,5 +1,3 @@
-#pragma unmanaged
-
 struct building_swap_struct
 {
 	CBuilding* pBuilding;
@@ -91,5 +89,3 @@ public:
 		return ((void(__cdecl*)())(AddressSetter::Get("CTheScripts", "Load")))();
 	}
 };
-
-#pragma managed

@@ -21,50 +21,30 @@
 #include "IVSDK.h"
 #include "Hooks.h"
 
-#pragma managed
 
 namespace plugin
 {
 
-	// Events
-	void ScriptLoop()
+	// Functions
+
+	HMODULE GetCurrentModule()
 	{
-		CLR::CLRBridge::InvokeTickEvents();
-	}
-	void GameLoad()
-	{
-		CLR::CLRBridge::InvokeGameLoadEvents();
-	}
-	void GameLoadPriority()
-	{
-		CLR::CLRBridge::InvokeGameLoadPriorityEvents();
-	}
-	void MountDevice()
-	{
-		CLR::CLRBridge::InvokeMountDeviceEvents();
-	}
-	void Drawing()
-	{
-		CLR::CLRBridge::InvokeDrawingEvents();
-	}
-	void ProcessCamera()
-	{
-		CLR::CLRBridge::InvokeProcessCameraEvents();
-	}
-	void ProcessAutomobile(CVehicle* veh)
-	{
-		CLR::CLRBridge::InvokeProcessAutomobileEvents((uint32_t*)veh);
-	}
-	void ProcessPad(CPad* pad)
-	{
-		CLR::CLRBridge::InvokeProcessPadEvents((uint32_t*)pad);
-	}
-	void IngameStartupEvent()
-	{
-		CLR::CLRBridge::InvokeIngameStartupEvent();
+		HMODULE hModule = NULL;
+		GetModuleHandleEx(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCTSTR)GetCurrentModule, &hModule);
+		return hModule;
 	}
 
-	// Functions
+	// apparently the plugin unloads without this? wtf
+	DWORD WINAPI DummyThread(HMODULE hModule)
+	{
+		while (true)
+		{
+			Sleep(1000);
+		}
+		return 0;
+	}
+
+
 	uint32_t DoHook(uint32_t address, void(*Function)())
 	{
 		if (address)
@@ -91,46 +71,26 @@ namespace plugin
 		mountDeviceEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "mountDeviceEvent"), mountDeviceEvent::MainHook);
 		ingameStartupEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "ingameStartupEvent"), ingameStartupEvent::MainHook);
 	}
-	void InitWrapper()
-	{
-		// Initialize IV-SDK .NET
-		CLR::CLRBridge::Initialize((uint32_t)plugin::gameVer, AddressSetter::GetBaseAddress());
-
-		// Subscribe to IV-SDK Events
-		processScriptsEvent::Add(ScriptLoop);
-		gameLoadEvent::Add(GameLoad);
-		gameLoadPriorityEvent::Add(GameLoadPriority);
-		mountDeviceEvent::Add(MountDevice);
-		drawingEvent::Add(Drawing);
-		processCameraEvent::Add(ProcessCamera);
-		processAutomobileEvent::Add(ProcessAutomobile);
-		processPadEvent::Add(ProcessPad);
-		ingameStartupEvent::Add(IngameStartupEvent);
-	}
 
 	DWORD WINAPI Initialize(HMODULE hModule)
 	{
+#ifndef IVSDK_NO_DUMMY_THREAD
+		CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)DummyThread, GetCurrentModule(), 0, nullptr);
+#endif
 		// Initialize AddressSetter
 		AddressSetter::Init();
 
 		// Init stuff
 		InitHooks();
 		//gameStartupEvent();
-		InitWrapper();
 
 		SetEvent(hInitializationDone);
-
-		// Keep the plugin alive. I guess.
-		while (!CLR::CLRBridge::CanTerminate)
-			Sleep(1000);
 
 		FreeLibraryAndExitThread(hModule, 0);
 		return 0;
 	}
 
 }
-
-#pragma unmanaged
 
 // Entry point
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
