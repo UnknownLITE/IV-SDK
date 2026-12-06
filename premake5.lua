@@ -13,7 +13,7 @@ project "IVSDK"
       "./dependencies/Hooking.Patterns/Hooking.Patterns.cpp",
    }
 
-   includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include", "./dependencies/Hooking.Patterns" }
+   includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include", "./dependencies" }
    libdirs { "$(NETFXKitsDir)Lib\\um\\x86", "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Lib\\x86" }
 
    cppdialect "C++17"
