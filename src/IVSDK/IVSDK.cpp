@@ -81,7 +81,7 @@ namespace plugin
 
 		// Init stuff
 		InitHooks();
-		//gameStartupEvent();
+		gameStartupEvent();
 
 		SetEvent(hInitializationDone);
 
