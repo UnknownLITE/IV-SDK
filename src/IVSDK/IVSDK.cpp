@@ -19,6 +19,7 @@
 #include "injector/injector.hpp"
 
 #include "IVSDK.h"
+#include "Scripting/Scripting.h"
 #include "Hooks.h"
 
 
