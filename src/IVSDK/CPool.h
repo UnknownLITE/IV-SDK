@@ -41,6 +41,11 @@ public:
 		return (T*)&m_pObjects[m_nEntrySize * slot];
 	}
 
+	void Delete(T* pObject)
+	{
+		((void(__thiscall*)(CPool*, void*))(AddressSetter::Get("CPool", "Delete")))(this, pObject);
+	}
+
 	int FindNextUsed(int curr)
 	{
 		for (int i = curr; i < m_nCount; i++)
