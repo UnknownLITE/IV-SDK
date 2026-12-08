@@ -4,7 +4,7 @@
 void PoolExample1()
 {
 	auto pool = CPools::ms_pPedPool;
-	for (int i = 0; i < pool->m_nCount; i++)
+	for (uint32_t i = 0; i < pool->m_nCount; i++)
 	{
 		if (auto ped = pool->Get(i))
 		{
@@ -22,7 +22,7 @@ void PoolExample2()
 	auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
 
 	auto pool = CPools::ms_pVehiclePool;
-	for (int i = 0; i < pool->m_nCount; i++)
+	for (uint32_t i = 0; i < pool->m_nCount; i++)
 	{
 		if (auto veh = pool->Get(i))
 		{
