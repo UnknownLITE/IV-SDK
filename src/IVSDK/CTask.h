@@ -5,7 +5,11 @@ public:
 	{
 		return CPools::ms_pTaskPool->New();
 	}
-	void operator delete(void*, size_t, uint32_t) {};
+
+	void operator delete(void* pObject)
+	{
+		CPools::ms_pTaskPool->Delete((CTask*)pObject);
+	}
 
 	CTask* Clone()
 	{
