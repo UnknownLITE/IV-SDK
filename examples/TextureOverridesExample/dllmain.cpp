@@ -75,10 +75,10 @@ void RainbowTexturesLoop()
 		{
 			for (int i = 0; i < 16 * 16; i++)
 			{
-				data->red = RainbowR;
-				data->green = RainbowG;
-				data->blue = RainbowB;
-				data->alpha = 255;
+				data->r = (uint8_t)RainbowR;
+				data->g = (uint8_t)RainbowG;
+				data->b = (uint8_t)RainbowB;
+				data->a = 255;
 				data++;
 			}
 		}
