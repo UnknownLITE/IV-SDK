@@ -1,13 +1,10 @@
+#pragma once
+
 #define VALIDATE_SIZE(struc, size) static_assert(sizeof(struc) == size, "Invalid structure size of " #struc)
 #define VALIDATE_OFFSET(struc, member, offset) \
 	static_assert(offsetof(struc, member) == offset, "The offset of " #member " in " #struc " is not " #offset "...")
 
-#ifndef INCLUDE_GUARD
-#define INCLUDE_GUARD
-
-#ifndef _CRT_SECURE_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
-#endif
 
 #include <windows.h>
 #include <stdint.h>
@@ -164,5 +161,3 @@ namespace plugin
 #include "CAERadioTrackManager.h"
 #include "CFrontEnd.h"
 #include "CEpisodes.h"
-
-#endif
