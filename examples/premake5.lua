@@ -46,5 +46,5 @@ for _, name in ipairs(examples) do
 
       filter { "configurations:Release" }
          defines { "NDEBUG" }
-         optimize "On"
+         optimize "size"
 end

@@ -33,4 +33,4 @@ project "IVSDK"
 
    filter { "configurations:Release" }
       defines { "NDEBUG" }
-      optimize "On"
+      optimize "size"
