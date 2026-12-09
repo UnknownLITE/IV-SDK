@@ -38,8 +38,8 @@ namespace plugin
 	static HANDLE hInitializationDone;
 }
 
-#include "INI.h"
-#include "Hooking.Patterns/Hooking.Patterns.h"
+#include "../../dependencies/INI.h"
+#include "../../dependencies/Hooking.Patterns/Hooking.Patterns.h"
 
 #include "NewAddressSet.h"
 
