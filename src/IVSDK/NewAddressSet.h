@@ -115,7 +115,6 @@ private:
 		{
 			MessageBoxA(NULL, "Failed to parse command line of current process!", "IVSDK", MB_ICONERROR);
 			exit(1);
-			return false;
 		}
 
 		std::filesystem::path rootPath = std::filesystem::path(std::wstring(args[0])).remove_filename();
