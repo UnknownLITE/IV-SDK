@@ -1,3 +1,5 @@
+#include <d3d9.h>
+
 namespace rage
 {
 	class grcTexture

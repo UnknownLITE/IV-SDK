@@ -13,7 +13,6 @@
 #include <stdint.h>
 #include <string>
 #include <list>
-#include <d3dx9.h>
 #include "injector/injector.hpp"
 
 #include "IVSDK.h"
