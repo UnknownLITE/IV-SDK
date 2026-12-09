@@ -8,14 +8,8 @@
 // ==================================================================
 // ==================================================================
 
-#define _CRT_SECURE_NO_WARNINGS
-#include <windows.h>
-#include <stdint.h>
-#include <string>
-#include <list>
-#include "injector/injector.hpp"
-
 #include "IVSDK.h"
+#include "injector/injector.hpp"
 #include "Scripting/Scripting.h"
 #include "Hooks.h"
 

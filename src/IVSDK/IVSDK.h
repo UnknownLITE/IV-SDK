@@ -9,6 +9,11 @@
 #define _CRT_SECURE_NO_WARNINGS
 #endif
 
+#include <windows.h>
+#include <stdint.h>
+#include <list>
+#include <string>
+
 #pragma comment(lib, "version.lib")
 
 namespace plugin
