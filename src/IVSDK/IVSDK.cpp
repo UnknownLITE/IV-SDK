@@ -13,6 +13,8 @@
 #include "Scripting/Scripting.h"
 #include "Hooks.h"
 
+#include "../../dependencies/Hooking.Patterns/Hooking.Patterns.cpp"
+
 
 namespace plugin
 {

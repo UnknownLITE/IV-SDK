@@ -5,8 +5,11 @@
 	static_assert(offsetof(struc, member) == offset, "The offset of " #member " in " #struc " is not " #offset "...")
 
 #define _CRT_SECURE_NO_WARNINGS
+#define NOMINMAX
 
 #include <windows.h>
+#undef min
+#undef max
 #include <stdint.h>
 #include <list>
 #include <string>
