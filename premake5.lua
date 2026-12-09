@@ -10,11 +10,7 @@ project "IVSDK"
       "./src/**.h",
       "./src/**.hpp",
       "./src/**.cpp",
-      "./dependencies/Hooking.Patterns/Hooking.Patterns.cpp",
    }
-
-   includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include", "./dependencies" }
-   libdirs { "$(NETFXKitsDir)Lib\\um\\x86", "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Lib\\x86" }
 
    cppdialect "C++17"
    functionlevellinking "On"

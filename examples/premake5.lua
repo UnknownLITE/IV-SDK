@@ -23,11 +23,7 @@ for _, name in ipairs(examples) do
          "./" .. name .. "/**.h",
          "./" .. name .. "/**.hpp",
          "./" .. name .. "/**.cpp",
-         "../dependencies/Hooking.Patterns/Hooking.Patterns.cpp",
       }
-
-      includedirs { "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Include", "../src", "../dependencies" }
-      libdirs { "$(NETFXKitsDir)Lib\\um\\x86", "$(DXSDK_PATH)", "$(DXSDK_DIR)\\Lib\\x86" }
 
       cppdialect "C++17"
       functionlevellinking "On"
