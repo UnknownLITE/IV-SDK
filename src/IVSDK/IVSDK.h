@@ -5,6 +5,10 @@
 #ifndef INCLUDE_GUARD
 #define INCLUDE_GUARD
 
+#ifndef _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 #pragma comment(lib, "version.lib")
 
 namespace plugin
