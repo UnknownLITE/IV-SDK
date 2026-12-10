@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 void LoadExtraFiles()
 {

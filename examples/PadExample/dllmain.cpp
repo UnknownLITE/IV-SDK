@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 // launch player when jump is held
 void PadExample1()

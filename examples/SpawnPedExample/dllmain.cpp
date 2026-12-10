@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 // every frame while in-game
 void SpawnPedLoop()
@@ -10,10 +10,10 @@ void SpawnPedLoop()
 		auto mdl = CModelInfo::GetModelInfo(rage::atStringHash("m_y_multiplayer"), &index);
 		CStreaming::ScriptRequestModel(rage::atStringHash("m_y_multiplayer"));
 		CStreaming::LoadAllRequestedModels(0);
-		CControlledByInfo data = { 0, 0 };
+		CControlledByInfo data = {0, 0};
 		CMatrix mat = *FindPlayerPed()->m_pMatrix;
 		mat.pos.x += 2;
-		CPed* ped = PedFactory->CreatePed(&data, index, &mat, 1, 1);
+		CPed *ped = PedFactory->CreatePed(&data, index, &mat, 1, 1);
 		CWorld::Add(ped, 0);
 	}
 }

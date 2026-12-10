@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 // every frame while in-game
 void LoadTxdsLoop()

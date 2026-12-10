@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 uint8_t threadDummy[256];
 
@@ -24,7 +24,7 @@ void TasksLoop()
 			CTheScripts::m_pCurrentThread = (uint32_t)&threadDummy;
 
 			// TASK_DIE does this but it's not required
-			//FindPlayerPed()->SetHealth(0.0, 0);
+			// FindPlayerPed()->SetHealth(0.0, 0);
 
 			CTheScripts::GivePedScriptedTask(CPools::ms_pPedPool->GetIndex(FindPlayerPed()), task, 5);
 		}

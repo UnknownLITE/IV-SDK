@@ -1,4 +1,4 @@
-#include "../../src/IVSDK/IVSDK.cpp"
+#include "../../src/IVSDK.cpp"
 
 // set all peds to 100% accuracy and firerate, with natives
 void PoolExample1()
@@ -19,7 +19,7 @@ void PoolExample1()
 void PoolExample2()
 {
 	int index;
-	auto mdlinfo = (CVehicleModelInfo*)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
+	auto mdlinfo = (CVehicleModelInfo *)CModelInfo::GetModelInfo(rage::atStringHash("rom"), &index);
 
 	auto pool = CPools::ms_pVehiclePool;
 	for (uint32_t i = 0; i < pool->m_nCount; i++)

@@ -1,0 +1,108 @@
+// ==================================================================
+// ==================================================================
+// ================ IV-SDK .NET by ItsClonkAndre ====================
+// =============== https://github.com/ClonkAndre ====================
+// ==================================================================
+// ==================== IV-SDK by Zolika1351 ========================
+// =============== https://github.com/Zolika1351 ====================
+// ==================================================================
+// ==================================================================
+
+#include "IVSDK.h"
+#include "injector/injector.hpp"
+#include "Scripting/Scripting.h"
+#include "Hooks.h"
+
+#include "../dependencies/Hooking.Patterns/Hooking.Patterns.cpp"
+
+
+namespace plugin
+{
+
+	// Functions
+
+	HMODULE GetCurrentModule()
+	{
+		HMODULE hModule = NULL;
+		GetModuleHandleEx(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCTSTR)GetCurrentModule, &hModule);
+		return hModule;
+	}
+
+	// apparently the plugin unloads without this? wtf
+	DWORD WINAPI DummyThread(HMODULE hModule)
+	{
+		while (true)
+		{
+			Sleep(1000);
+		}
+		return 0;
+	}
+
+
+	uint32_t DoHook(uint32_t address, void(*Function)())
+	{
+		if (address)
+		{
+			uint32_t origcall = (uint32_t)injector::ReadRelativeOffset(address + 1);
+
+			injector::MakeCALL(address, Function);
+
+			return origcall;
+		}
+		return 0;
+	}
+
+	// Methods
+	void InitHooks()
+	{
+		processScriptsEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "processScriptsEvent"), processScriptsEvent::MainHook);
+		gameLoadEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "gameLoadEvent"), gameLoadEvent::MainHook);
+		gameLoadPriorityEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "gameLoadPriorityEvent"), gameLoadPriorityEvent::MainHook);
+		drawingEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "drawingEvent"), drawingEvent::MainHook);
+		processAutomobileEvent::callAddress = DoHook(AddressSetter::Get("Hooks", "processAutomobileEvent"), processAutomobileEvent::MainHook);
+		processPadEvent::callAddress = DoHook(AddressSetter::Get("Hooks", "processPadEvent"), processPadEvent::MainHook);
+		processCameraEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "processCameraEvent", 9), processCameraEvent::MainHook);
+		mountDeviceEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "mountDeviceEvent"), mountDeviceEvent::MainHook);
+		ingameStartupEvent::returnAddress = DoHook(AddressSetter::Get("Hooks", "ingameStartupEvent"), ingameStartupEvent::MainHook);
+	}
+
+	DWORD WINAPI Initialize(HMODULE hModule)
+	{
+#ifndef IVSDK_NO_DUMMY_THREAD
+		CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)DummyThread, GetCurrentModule(), 0, nullptr);
+#endif
+		// Initialize AddressSetter
+		AddressSetter::Init();
+
+		// Init stuff
+		InitHooks();
+		gameStartupEvent();
+
+		SetEvent(hInitializationDone);
+
+		FreeLibraryAndExitThread(hModule, 0);
+		return 0;
+	}
+
+}
+
+// Entry point
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
+{
+	switch (ul_reason_for_call)
+	{
+		case DLL_PROCESS_ATTACH:
+
+			DisableThreadLibraryCalls(hModule);
+
+			plugin::hInitializationDone = CreateEvent(nullptr, FALSE, FALSE, nullptr);
+			if(!plugin::hInitializationDone)
+				return false;
+
+			// Launch thread to initialize the plugin and all that stuff
+			CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)&plugin::Initialize, hModule, 0, nullptr);
+
+			break;
+	}
+	return TRUE;
+}
