@@ -1,3 +1,4 @@
+# Use this instead: https://github.com/akifle47/iv-sdk-ex
 # IVSDK
 
 compatible with 1.0.7.0, 1.0.8.0 and 1.2.0.59
